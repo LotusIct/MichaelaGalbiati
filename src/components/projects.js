@@ -12,6 +12,15 @@ import icr3 from "../assets/projects/icr3.mp4";
 
 const projects = [
   {
+    id: 11,
+    title: "MKStore",
+    description:
+      "Configurador interativo de painéis decorativos, com prévia da composição, registro demonstrativo e acompanhamento de pedidos. Vue 3, JavaScript e armazenamento local; JSON Server opcional.",
+    technologies: "Vue 3 · JavaScript · LocalStorage",
+    link: "https://mkstore-portfolio.vercel.app/",
+    code: "https://github.com/Michaela-Galbiati/MKStore",
+  },
+  {
     id: 10,
     title: "IModa",
     description:
@@ -153,7 +162,7 @@ export default function Projects() {
                 />
               ) : (
                 <div className="project-preview" aria-label={technologies}>
-                  <span className="project-preview-label">PROJETO FULL STACK</span>
+                  <span className="project-preview-label">PROJETO DE SOFTWARE</span>
                   <strong>{title}</strong>
                   <span>{technologies}</span>
                 </div>
