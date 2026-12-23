@@ -12,6 +12,15 @@ import icr3 from "../assets/projects/icr3.mp4";
 
 const projects = [
   {
+    id: 9,
+    title: "Marquei",
+    description:
+      "Aplicação full stack para agendamento de serviços, com painel por perfil, consulta de disponibilidade e gestão de horários. Vue 3, NestJS, PostgreSQL e Prisma.",
+    technologies: "Vue 3 · NestJS · PostgreSQL",
+    link: "https://marquei-demo.vercel.app/",
+    code: "https://github.com/Michaela-Galbiati/Marquei",
+  },
+  {
     id: 1,
     title: "Mirai",
     description:
@@ -117,21 +126,29 @@ export default function Projects() {
       <h2>Side Projects</h2>
 
       <div className="projects-carousel">
-        <button className="slider-btn left" onClick={prev}>
+        <button className="slider-btn left" aria-label="Projeto anterior" onClick={prev}>
           ◀
         </button>
 
         <div className="projects-track">
-          {visibleProjects.map(({ id, title, description, video, link }) => (
+          {visibleProjects.map(({ id, title, description, video, link, technologies, code }) => (
             <div key={id} className="project-card">
-              <video
-                src={video}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="project-video"
-              />
+              {video ? (
+                <video
+                  src={video}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="project-video"
+                />
+              ) : (
+                <div className="project-preview" aria-label={technologies}>
+                  <span className="project-preview-label">PROJETO FULL STACK</span>
+                  <strong>{title}</strong>
+                  <span>{technologies}</span>
+                </div>
+              )}
 
               <h3>{title}</h3>
               <p>{description}</p>
@@ -142,13 +159,23 @@ export default function Projects() {
                 rel="noopener noreferrer"
                 className="project-btn"
               >
-                Saiba mais
+                {code ? "Experimentar demo" : "Saiba mais"}
               </a>
+              {code && (
+                <a
+                  href={code}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-btn"
+                >
+                  Código-fonte
+                </a>
+              )}
             </div>
           ))}
         </div>
 
-        <button className="slider-btn right" onClick={next}>
+        <button className="slider-btn right" aria-label="Próximo projeto" onClick={next}>
           ▶
         </button>
       </div>

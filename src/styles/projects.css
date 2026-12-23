@@ -162,3 +162,25 @@
     height: 40px;
   }
 }
+/* Textual project covers are used when a demo has no recorded video. */
+.project-preview {
+  min-height: 200px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.6rem;
+  color: #eaf6f6;
+  background: linear-gradient(145deg, #102934, #24646a);
+}
+.project-preview strong {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.project-preview-label {
+  color: #bde9df;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
