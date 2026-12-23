@@ -12,6 +12,15 @@ import icr3 from "../assets/projects/icr3.mp4";
 
 const projects = [
   {
+    id: 10,
+    title: "IModa",
+    description:
+      "Catálogo editorial de moda com três coleções, galerias sazonais e interface responsiva. Aplicação Angular com navegação, acessibilidade e imagens otimizadas.",
+    technologies: "Angular · TypeScript · Jasmine/Karma",
+    link: "https://imoda-portfolio.vercel.app/",
+    code: "https://github.com/Michaela-Galbiati/IModa",
+  },
+  {
     id: 9,
     title: "Marquei",
     description:
