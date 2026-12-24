@@ -94,7 +94,7 @@ const projects = [
     id: 3,
     title: "MicroAroma",
     description:
-      "Dossiê científico conceitual com dez páginas navegáveis, temas de pesquisa, desafios, referências e comparador interativo. Mantém a versão React original como alternativa.",
+      "Dossiê científico conceitual em React com 13 páginas, três contextos detalhados, glossário, desafios e comparação interativa com exportação TXT. Versão estática anterior mantida como alternativa.",
     video: labAromas,
     link: "https://industrial-ecru.vercel.app/",
     alternateLink: "https://microarome-portfolio.vercel.app/",
