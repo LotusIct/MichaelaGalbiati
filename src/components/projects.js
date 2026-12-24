@@ -104,7 +104,7 @@ const projects = [
     id: 4,
     title: "Solea",
     description:
-      "E-commerce conceitual voltado ao mercado de sneakers exclusivos. Implementação de layout moderno, foco em branding, navegação fluida e arquitetura escalável para expansão futura.",
+      "E-commerce conceitual em React com 15 modelos, três categorias, filtros, páginas de produto, guia de tamanhos, sacola persistente e checkout demonstrativo sem pagamentos reais.",
     video: sneakerLab,
     link: "https://tenis-one.vercel.app/",
   },
@@ -120,7 +120,7 @@ const projects = [
     id: 6,
     title: "Vibe Studio",
     description:
-      "Website para estúdio criativo especializado em marketing digital. Design orientado à identidade visual, experiência do usuário e comunicação estratégica de serviços.",
+      "Estúdio criativo conceitual em React com oito serviços, dez estudos autorais, metodologia de trabalho e briefing interativo que calcula escopo e exporta um rascunho TXT local.",
     video: studioMGD,
     link: "https://studio-gyy6.vercel.app/",
   },
