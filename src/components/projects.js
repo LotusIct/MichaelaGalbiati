@@ -12,6 +12,15 @@ import icr3 from "../assets/projects/icr3.mp4";
 
 const projects = [
   {
+    id: 13,
+    title: "Editorial Django",
+    description:
+      "CMS educacional com catálogo, busca, categorias e artigos. Django ORM e administração autenticada no ambiente local; demonstração pública somente leitura com conteúdo fictício.",
+    technologies: "Python · Django · SQLite · WSGI",
+    link: "https://editorial-django-portfolio.vercel.app/",
+    code: "https://github.com/Michaela-Galbiati/Django",
+  },
+  {
     id: 12,
     title: "MKGoTrip",
     description:
