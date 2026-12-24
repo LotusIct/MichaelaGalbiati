@@ -6,7 +6,6 @@ import labAromas from "../assets/projects/microarome.mp4";
 import sneakerLab from "../assets/projects/solea.mp4";
 import portfolioJuridico from "../assets/projects/portifólio.mp4";
 import studioMGD from "../assets/projects/vibe.mp4";
-import empresariosMG from "../assets/projects/imbas.mp4";
 import icr3 from "../assets/projects/icr3.mp4";
 
 const projects = [
@@ -75,7 +74,7 @@ const projects = [
   },
   {
     id: 1,
-    title: "Mirai",
+    title: "Mirai — Blog",
     description:
       "Plataforma de conteúdo estratégico com foco em Inteligência Artificial preditiva, inovação e tecnologia aplicada a negócios. Estruturada para integrar storytelling, branding e visão analítica orientada a dados.",
     video: blogDeepbit,
@@ -126,10 +125,11 @@ const projects = [
   },
   {
     id: 7,
-    title: "Imbas",
+    title: "Mirai — Empresa de IA",
     description:
-      "Plataforma institucional para conexão de empresários e networking estratégico. Estruturada para apresentar visão de negócios, autoridade e posicionamento de marca.",
-    video: empresariosMG,
+      "Site empresarial focado em soluções de inteligência artificial, com 15 páginas, quatro áreas de atuação, cenários ilustrativos, metodologia e simulador local de briefing. Blog editorial independente.",
+    technologies: "React · TypeScript · Vite · Testes",
+    code: "https://github.com/LotusIct/new",
     link: "https://new-tau-taupe.vercel.app/",
   },
   {
