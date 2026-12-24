@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import "../styles/projects.css";
 
 import blogDeepbit from "../assets/projects/mirai.mp4";
-import travelPest from "../assets/projects/trip patas.mp4";
 import labAromas from "../assets/projects/microarome.mp4";
 import sneakerLab from "../assets/projects/solea.mp4";
 import portfolioJuridico from "../assets/projects/portifólio.mp4";
@@ -86,9 +85,10 @@ const projects = [
     id: 2,
     title: "Patas pelo Brasil",
     description:
-      "Landing page desenvolvida com foco em conversão para um serviço de viagens personalizadas. Arquitetura orientada à experiência do usuário, responsividade e performance.",
-    video: travelPest,
+      "Aplicação React com nove páginas navegáveis para planejar viagens com pets: roteiros ilustrativos detalhados, comparação, orçamento editável e checklist com estado compartilhado. Sem reservas ou coleta de dados.",
+    technologies: "React · JavaScript · CSS · Jest",
     link: "https://trip-green-zeta.vercel.app/",
+    code: "https://github.com/LotusIct/trip",
   },
   {
     id: 3,
