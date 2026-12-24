@@ -12,6 +12,15 @@ import icr3 from "../assets/projects/icr3.mp4";
 
 const projects = [
   {
+    id: 12,
+    title: "MKGoTrip",
+    description:
+      "Protótipo de catálogo de viagens com seis destinos, busca sem acentos, filtros combináveis e simulação local de interesse sem coleta de dados. Interface responsiva.",
+    technologies: "HTML · CSS · JavaScript",
+    link: "https://mkgotrip-portfolio.vercel.app/",
+    code: "https://github.com/Michaela-Galbiati/MKGoTrip",
+  },
+  {
     id: 11,
     title: "MKStore",
     description:
