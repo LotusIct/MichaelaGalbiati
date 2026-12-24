@@ -70,6 +70,8 @@ const projects = [
       "Website institucional para projeto de pesquisa laboratorial, estruturado para transmitir credibilidade técnica, organização científica e clareza na apresentação de dados e objetivos.",
     video: labAromas,
     link: "https://industrial-ecru.vercel.app/",
+    alternateLink: "https://microarome-portfolio.vercel.app/",
+    alternateCode: "https://github.com/Michaela-Galbiati/MicroArome",
   },
   {
     id: 4,
@@ -158,7 +160,7 @@ export default function Projects() {
         </button>
 
         <div className="projects-track">
-          {visibleProjects.map(({ id, title, description, video, link, technologies, code }) => (
+          {visibleProjects.map(({ id, title, description, video, link, technologies, code, alternateLink, alternateCode }) => (
             <div key={id} className="project-card">
               {video ? (
                 <video
@@ -196,6 +198,16 @@ export default function Projects() {
                   className="project-btn"
                 >
                   Código-fonte
+                </a>
+              )}
+              {alternateLink && (
+                <a href={alternateLink} target="_blank" rel="noopener noreferrer" className="project-btn">
+                  Versão estática
+                </a>
+              )}
+              {alternateCode && (
+                <a href={alternateCode} target="_blank" rel="noopener noreferrer" className="project-btn">
+                  Código da versão estática
                 </a>
               )}
             </div>
