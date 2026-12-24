@@ -14,7 +14,7 @@ const projects = [
     id: 15,
     title: "MicroBlog",
     description:
-      "Protótipo editorial responsivo de ciência e saúde com cinco pautas conceituais, busca sem acentos, filtros por seção e marcações temporárias de leitura. Sem coleta de dados ou aconselhamento médico.",
+      "Revista digital de ciência e saúde com nove páginas, cinco pautas conceituais, busca, filtros e marcações de leitura. Conteúdo educacional, sem aconselhamento médico.",
     technologies: "HTML · CSS · JavaScript",
     link: "https://microblog-portfolio.vercel.app/",
     code: "https://github.com/Michaela-Galbiati/MicroBlog",
@@ -23,7 +23,7 @@ const projects = [
     id: 14,
     title: "Studio Now",
     description:
-      "Laboratório visual de design gráfico com três estudos conceituais em CSS, paletas interativas e animação controlada pelo usuário. Interface responsiva e suporte a movimento reduzido.",
+      "Laboratório criativo com sete páginas, três estudos de design, paletas e composição interativas, controle de animação e amostras salvas. Suporte a movimento reduzido.",
     technologies: "HTML · CSS · JavaScript",
     link: "https://studio-now-portfolio.vercel.app/",
     code: "https://github.com/Michaela-Galbiati/Now",
@@ -32,7 +32,7 @@ const projects = [
     id: 13,
     title: "Editorial Django",
     description:
-      "CMS educacional com catálogo, busca, categorias e artigos. Django ORM e administração autenticada no ambiente local; demonstração pública somente leitura com conteúdo fictício.",
+      "Revista digital e CMS Django com 12 artigos demonstrativos, categorias, arquivo, paginação, busca e relacionados. Administração autenticada local; demo pública somente leitura.",
     technologies: "Python · Django · SQLite · WSGI",
     link: "https://editorial-django-portfolio.vercel.app/",
     code: "https://github.com/Michaela-Galbiati/Django",
@@ -41,7 +41,7 @@ const projects = [
     id: 12,
     title: "MKGoTrip",
     description:
-      "Protótipo de catálogo de viagens com seis destinos, busca sem acentos, filtros combináveis e simulação local de interesse sem coleta de dados. Interface responsiva.",
+      "Guia turístico com onze páginas, seis destinos, comparação lado a lado e planejador de viagem. Roteiros ilustrativos, sem reservas ou coleta de dados.",
     technologies: "HTML · CSS · JavaScript",
     link: "https://mkgotrip-portfolio.vercel.app/",
     code: "https://github.com/Michaela-Galbiati/MKGoTrip",
@@ -50,7 +50,7 @@ const projects = [
     id: 11,
     title: "MKStore",
     description:
-      "Configurador interativo de painéis decorativos, com prévia da composição, registro demonstrativo e acompanhamento de pedidos. Vue 3, JavaScript e armazenamento local; JSON Server opcional.",
+      "Ateliê digital de painéis decorativos com catálogo, três modelos, 26 opções de acabamento, personalizador, carrinho e acompanhamento de pedidos fictícios. Sem pagamentos.",
     technologies: "Vue 3 · JavaScript · LocalStorage",
     link: "https://mkstore-portfolio.vercel.app/",
     code: "https://github.com/Michaela-Galbiati/MKStore",
@@ -59,7 +59,7 @@ const projects = [
     id: 10,
     title: "IModa",
     description:
-      "Catálogo editorial de moda com três coleções, galerias sazonais e interface responsiva. Aplicação Angular com navegação, acessibilidade e imagens otimizadas.",
+      "Revista de moda com 12 lookbooks, 116 referências individuais, busca por coleção e estação, guia de estilo e favoritos locais. Angular, imagens otimizadas e navegação acessível.",
     technologies: "Angular · TypeScript · Jasmine/Karma",
     link: "https://imoda-portfolio.vercel.app/",
     code: "https://github.com/Michaela-Galbiati/IModa",
@@ -68,7 +68,7 @@ const projects = [
     id: 9,
     title: "Marquei",
     description:
-      "Aplicação full stack para agendamento de serviços, com painel por perfil, consulta de disponibilidade e gestão de horários. Vue 3, NestJS, PostgreSQL e Prisma.",
+      "Agenda full stack para serviços, com reserva, histórico do cliente, calendário profissional e painel gerencial semanal. Autenticação por perfil, Vue 3, NestJS, PostgreSQL e Prisma.",
     technologies: "Vue 3 · NestJS · PostgreSQL",
     link: "https://marquei-demo.vercel.app/",
     code: "https://github.com/Michaela-Galbiati/Marquei",
@@ -94,7 +94,7 @@ const projects = [
     id: 3,
     title: "MicroAroma",
     description:
-      "Website institucional para projeto de pesquisa laboratorial, estruturado para transmitir credibilidade técnica, organização científica e clareza na apresentação de dados e objetivos.",
+      "Dossiê científico conceitual com dez páginas navegáveis, temas de pesquisa, desafios, referências e comparador interativo. Mantém a versão React original como alternativa.",
     video: labAromas,
     link: "https://industrial-ecru.vercel.app/",
     alternateLink: "https://microarome-portfolio.vercel.app/",
