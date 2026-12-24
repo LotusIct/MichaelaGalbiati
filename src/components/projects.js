@@ -12,6 +12,15 @@ import icr3 from "../assets/projects/icr3.mp4";
 
 const projects = [
   {
+    id: 15,
+    title: "MicroBlog",
+    description:
+      "Protótipo editorial responsivo de ciência e saúde com cinco pautas conceituais, busca sem acentos, filtros por seção e marcações temporárias de leitura. Sem coleta de dados ou aconselhamento médico.",
+    technologies: "HTML · CSS · JavaScript",
+    link: "https://microblog-portfolio.vercel.app/",
+    code: "https://github.com/Michaela-Galbiati/MicroBlog",
+  },
+  {
     id: 14,
     title: "Studio Now",
     description:
