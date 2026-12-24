@@ -12,6 +12,15 @@ import icr3 from "../assets/projects/icr3.mp4";
 
 const projects = [
   {
+    id: 14,
+    title: "Studio Now",
+    description:
+      "Laboratório visual de design gráfico com três estudos conceituais em CSS, paletas interativas e animação controlada pelo usuário. Interface responsiva e suporte a movimento reduzido.",
+    technologies: "HTML · CSS · JavaScript",
+    link: "https://studio-now-portfolio.vercel.app/",
+    code: "https://github.com/Michaela-Galbiati/Now",
+  },
+  {
     id: 13,
     title: "Editorial Django",
     description:
