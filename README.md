@@ -68,3 +68,37 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Portfólio bilíngue / Portafolio bilingüe (PT–ES)
+
+A interface está disponível em português do Brasil e espanhol latino-americano.
+A preferência do usuário é salva localmente; sem preferência salva, navegadores
+em espanhol recebem ES e os demais recebem PT. Mudar de idioma não altera
+links, projetos ou a seleção atual de filtros. A interface não executa mídias
+legadas; o primeiro retrato existente no repositório é usado sem alterar o
+arquivos originais. Os links antigos de projetos, inclusive ICR3, são preservados.
+
+Para cadastrar um projeto cujo deploy já tenha sido validado, inclua um único
+registro com ID exclusivo em `src/components/projects.js` e uma entrada para esse
+ID em `projectMeta` com grupo (`web`, `commerce`, `systems` ou `creative`),
+tom e descrição em espanhol. Use `titleEs` apenas quando o nome precisar de
+tradução. O registro ICR3 mantém sua descrição em português e os dados originais.
+Não inclua projetos não publicados, alegações de clientes, pagamentos reais ou
+dados operacionais fictícios apresentados como reais.
+
+```bash
+npm ci
+CI=true npm test -- --watchAll=false --runInBand
+npm run build
+```
+
+O formulário mantém a integração pública de contato original. Os testes
+automatizados usam mock; nenhuma mensagem é enviada durante a validação.
+
+A publicação Vercel usa `dist/`, restrita a código compilado, avisos de dependências e ao primeiro retrato existente; mídias históricas e mapas de código-fonte não são publicados.
+
+Para validar a navegação local, execute `python -m http.server 8796 -b 127.0.0.1 -d dist` em um terminal e `python tests/smoke.py` em outro (requer Playwright e Chromium; configure `CHROMIUM_PATH` se necessário). O teste não envia o formulário.
+
+### Edição América Latina
+
+Carrossel horizontal com navegação por teclado, botões, toque e modo de grade, busca e filtros em português e espanhol. Animações discretas respeitam a preferência por movimento reduzido. Uma única foto de perfil. O conteúdo destaca oportunidades remotas na América Latina sem alegar atuação internacional prévia.

@@ -1,101 +1,25 @@
 import React from "react";
-import "../styles/skills.css";
+import { useLocale } from "../i18n";
 
 const skills = [
-  {
-    category: "Front-end Development",
-    items: [
-      { name: "HTML5", level: 100 },
-      { name: "CSS3", level: 100 },
-      { name: "JavaScript", level: 100 },
-      { name: "TypeScript", level: 95 },
-      { name: "React", level: 95 },
-      { name: "Angular", level: 90 },
-      { name: "Vue.js", level: 85 },
-      { name: "Bootstrap", level: 90 },
-    ],
-  },
-  {
-    category: "Back-end Development",
-    items: [
-      { name: "Python", level: 90 },
-      { name: ".NET", level: 85 },
-      { name: "C#", level: 85 },
-      { name: "Java", level: 60 },
-      { name: "PHP", level: 80 },
-    ],
-  },
-  {
-    category: "Databases",
-    items: [
-      { name: "MySQL", level: 100 },
-      { name: "PostgreSQL", level: 95 },
-      { name: "Oracle", level: 80 },
-    ],
-  },
-  {
-    category: "Machine Learning & AI",
-    items: [
-      { name: "TensorFlow", level: 85 },
-      { name: "PyTorch", level: 80 },
-      { name: "Scikit-learn", level: 85 },
-      { name: "Keras", level: 75 },
-      { name: "Hugging Face", level: 80 },
-    ],
-  },
-  {
-    category: "Data Science & Visualization",
-    items: [
-      { name: "Pandas", level: 90 },
-      { name: "NumPy", level: 90 },
-      { name: "Matplotlib", level: 80 },
-      { name: "Seaborn", level: 75 },
-      { name: "OpenCV", level: 75 },
-      { name: "NLTK", level: 70 },
-      { name: "spaCy", level: 75 },
-    ],
-  },
-  {
-    category: "DevOps & MLOps",
-    items: [
-      { name: "Docker", level: 80 },
-      { name: "Kubernetes", level: 60 },
-      { name: "MLflow", level: 75 },
-    ],
-  },
-  {
-    category: "Statistical Computing",
-    items: [{ name: "R", level: 60 }],
-  },
+  ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Angular", "Vue.js", "Bootstrap"],
+  ["Python", ".NET", "C#", "Java", "PHP"],
+  ["MySQL", "PostgreSQL", "Oracle"],
+  ["TensorFlow", "PyTorch", "Scikit-learn", "Keras", "Hugging Face"],
+  ["Pandas", "NumPy", "Matplotlib", "Seaborn", "OpenCV", "NLTK", "spaCy"],
+  ["Docker", "Kubernetes", "MLflow"],
+  ["R"],
 ];
-
 export default function Skills() {
+  const { t } = useLocale();
   return (
-    <section className="skills-section" id="learn">
-      <h2 className="skills-title">Technical Skills</h2>
-
-      <div className="skills-grid">
-        {skills.map((group, index) => (
-          <div key={index} className="skill-card">
-            <h3>{group.category}</h3>
-
-            {group.items.map((skill, i) => (
-              <div key={i} className="skill-item">
-                <div className="skill-header">
-                  <span>{skill.name}</span>
-                  <span>{skill.level}%</span>
-                </div>
-
-                <div className="progress-bar">
-                  <div
-                    className="progress-fill"
-                    style={{ width: `${skill.level}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        ))}
+    <section id="learn" className="section skills-section">
+      <div className="layout">
+        <p className="eyebrow">{t.skillsLabel}</p>
+        <h2>{t.skillsTitle}</h2><p className="section-lead">{t.skillsLead}</p>
+        <div className="skills-grid">
+          {skills.map((group, i) => <article className="skill-card" key={i}><span className="card-index">0{i+1}</span><h3>{t.skillGroups[i]}</h3><ul className="skill-items">{group.map(name => <li key={name}>{name}</li>)}</ul></article>)}
+        </div>
       </div>
     </section>
   );

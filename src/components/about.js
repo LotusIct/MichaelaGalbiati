@@ -1,65 +1,38 @@
 import React, { useState } from "react";
-import "../styles/about.css";
-import TypingText from "./Type";
-import minhaFoto from "../assets/michaela.png";
-const areas = [
-  {
-    title: "AI Engineering & Data Science",
-    text:
-      "Desenvolvimento de soluções baseadas em Inteligência Artificial e Machine Learning, incluindo modelagem preditiva, engenharia de dados, otimização de algoritmos, Deep Learning e Visão Computacional. Aplicação de IA em cenários corporativos, automação de processos, análise estratégica de dados e construção de sistemas inteligentes orientados a negócio.",
-  },
-  {
-    title: "Software Engineering",
-    text:
-      "Arquitetura e desenvolvimento de sistemas escaláveis e orientados a dados, incluindo APIs robustas, integração entre sistemas corporativos e aplicações de alta performance. Aplicação de boas práticas de engenharia de software, segurança, qualidade de código, testes e metodologias ágeis para entrega contínua de soluções eficientes.",
-  },
-  {
-    title: "Automation, Robotics & Embedded Systems",
-    text:
-      "Atuação em automação industrial, integração de sistemas, controle de processos e desenvolvimento de soluções embarcadas e IoT. Implementação de comunicação entre dispositivos, monitoramento inteligente, telemetria e construção de arquiteturas que conectam software, hardware e dados para otimização operacional.",
-  },
-  {
-    title: "Business Strategy & Technology",
-    text:
-      "Estruturação e acompanhamento de projetos de TI, definição de escopo, requisitos e cronogramas, alinhando tecnologia às estratégias organizacionais. Aplicação de princípios de Engenharia de Negócios para transformar dados e sistemas em vantagem competitiva e geração de valor sustentável.",
-  },
-];
-
+import { FiArrowUpRight, FiCheckCircle, FiGlobe } from "react-icons/fi";
+import { useLocale } from "../i18n";
 export default function About() {
-  const [activeArea, setActiveArea] = useState(areas[0]);
-
+  const [active, setActive] = useState(0);
+  const { t } = useLocale();
   return (
-    <section id="about" className="about">
-      <div className="about-header">
-          <div className="about-photo">
-      <img src={minhaFoto} alt="Minha foto" />
-    </div>
-        <TypingText text="Hello!! I'm Michaela Galbiati!" speed={100} />
-      </div>
-
-     <p className="about-summary">
-  Engenheira de Software com atuação estratégica em Inteligência Artificial, Automação e Sistemas Inteligentes, integrando tecnologia, dados e visão de negócios para desenvolvimento de soluções escaláveis e de alto impacto. Experiência em projetos corporativos envolvendo IA aplicada, integração de sistemas, arquitetura full-stack e otimização de processos organizacionais.
-</p>
-
-      {/* BOTÕES */}
-      <div className="about-buttons">
-        {areas.map((area) => (
-          <button
-            key={area.title}
-            className={`about-button ${
-              activeArea.title === area.title ? "active" : ""
-            }`}
-            onClick={() => setActiveArea(area)}
-          >
-            {area.title}
-          </button>
-        ))}
-      </div>
-
-      {/* CONTEÚDO DINÂMICO */}
-      <div className="about-content">
-        <h3>{activeArea.title}</h3>
-        <p>{activeArea.text}</p>
+    <section id="about" className="section about-section">
+      <div className="layout">
+        <div className="about-grid">
+          <div>
+            <p className="eyebrow">{t.aboutLabel}</p>
+            <h2>{t.aboutTitle}</h2>
+            <p className="section-lead">{t.aboutSummary}</p>
+            <p className="about-extension">{t.aboutExtension}</p>
+          </div>
+          <aside className="regional-panel">
+            <div className="region-symbol" aria-hidden="true"><FiGlobe /></div>
+            <p className="eyebrow">{t.regionKicker}</p>
+            <h3>{t.regionTitle}</h3>
+            <p>{t.regionLead}</p>
+            <ul>{t.regionCountries.map(country=><li key={country}><FiCheckCircle aria-hidden="true"/>{country}</li>)}</ul>
+            <a href="#contact">{t.regionAction}<FiArrowUpRight aria-hidden="true"/></a>
+          </aside>
+        </div>
+        <div className="about-options" role="group" aria-label={t.aboutAreasLabel}>
+          {t.aboutAreas.map(([title], i) => <button key={i} aria-pressed={active === i} onClick={() => setActive(i)}>{title}</button>)}
+        </div>
+        <div className="about-detail" aria-live="polite">
+          <span className="detail-index" aria-hidden="true">0{active+1}</span>
+          <div key={active} className="detail-copy"><h3>{t.aboutAreas[active][0]}</h3><p>{t.aboutAreas[active][1]}</p></div>
+        </div>
+        <div className="approach-strip">
+          {t.approach.map(([title, desc], i)=><article key={title}><span className="approach-number">0{i+1}</span><h3>{title}</h3><p>{desc}</p></article>)}
+        </div>
       </div>
     </section>
   );

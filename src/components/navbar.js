@@ -1,54 +1,67 @@
-import React, { useState } from "react";
-import "../styles/menu.css";
-import logo from "../assets/logomimi.png";
+import React, { useEffect, useRef, useState } from "react";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+import BrandMark from "./BrandMark";
+import { useLocale } from "../i18n";
 
+const anchors = ["about", "projects", "learn", "project", "contact"];
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const toggleMenu = () => setMenuOpen(!menuOpen);
-  const closeMenu = () => setMenuOpen(false);
-
+  const [open, setOpen] = useState(false);
+  const { language, setLanguage, t } = useLocale();
+  const drawer = useRef(null);
+  const toggle = useRef(null);
+  const close = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const el = drawer.current;
+    const trigger = toggle.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    if (typeof el.showModal === "function") el.showModal();
+    else el.setAttribute("open", "");
+    close.current?.focus();
+    const media = window.matchMedia?.("(max-width:1020px)");
+    const onResize = e => { if (!e.matches) setOpen(false); };
+    media?.addEventListener?.("change", onResize);
+    return () => {
+      if (typeof el.close === "function" && el.open) el.close();
+      else el.removeAttribute("open");
+      document.body.style.overflow = previousOverflow;
+      media?.removeEventListener?.("change", onResize);
+      if (!media || media.matches) trigger?.focus({ preventScroll: true });
+    };
+  }, [open]);
   return (
-    <nav className="navbar">
-      <div className="navbar-container">
-        <div className="navbar-logo">
-          <img src={logo} alt="Logo" />
+    <header className="site-header">
+      <div className="header-inner">
+        <a className="brand" href="#top" aria-label={t.brand}>
+          <BrandMark className="brand-mark" />
+          <span className="brand-name">Michaela <strong>Galbiati</strong></span>
+        </a>
+        <nav aria-label={t.navLabel} className="site-nav">
+          {anchors.map((id, i) => <a key={id} href={`#${id}`}>{t.nav[i]}</a>)}
+        </nav>
+        <div className="header-actions">
+          <div className="language-select" role="group" aria-label={t.language}>
+            <button type="button" lang="pt-BR" aria-label={t.portuguese} aria-pressed={language === "pt"} onClick={() => setLanguage("pt")}>PT</button>
+            <button type="button" lang="es" aria-label={t.spanish} aria-pressed={language === "es"} onClick={() => setLanguage("es")}>ES</button>
+          </div>
+          <button ref={toggle} type="button" className="menu-button" aria-controls="mobile-nav-drawer" aria-haspopup="dialog" aria-expanded={open} aria-label={t.menu} onClick={() => setOpen(true)}><FiMenu aria-hidden="true" /></button>
         </div>
-
-        <div className={`navbar-menu-wrapper ${menuOpen ? "active" : ""}`}>
-          <ul className="navbar-menu">
-            <li><a href="#about" onClick={closeMenu}>about</a></li>
-            <li><a href="#projects" onClick={closeMenu}>studio</a></li>
-            <li><a href="#learn" onClick={closeMenu}>learn</a></li>
-            <li><a href="#project" onClick={closeMenu}>projects</a></li>
-            <li><a href="#contact" onClick={closeMenu}>contact</a></li>
-          </ul>
-
-          {/* 👇 Redes sociais dentro do menu mobile */}
-          <ul className="navbar-socials mobile-socials">
-            <li><a href="mailto:michaela.galbiati@gmail.com"><i className="fas fa-envelope"></i></a></li>
-            <li><a href="https://github.com/Michaela-Galbiati" target="_blank" rel="noreferrer"><i className="fab fa-github"></i></a></li>
-            <li><a href="https://www.linkedin.com/in/michaela-galbiati" target="_blank" rel="noreferrer"><i className="fab fa-linkedin-in"></i></a></li>
-            <li><a href="https://www.instagram.com/michaelagalbiati/" target="_blank" rel="noreferrer"><i className="fab fa-instagram"></i></a></li>
-          </ul>
-        </div>
-
-        {/* 👇 Mantém redes no desktop */}
-        <ul className="navbar-socials desktop-socials">
-          <li><a href="mailto:michaela.galbiati@gmail.com"><i className="fas fa-envelope"></i></a></li>
-          <li><a href="https://github.com/Michaela-Galbiati" target="_blank" rel="noreferrer"><i className="fab fa-github"></i></a></li>
-          <li><a href="https://www.linkedin.com/in/michaela-galbiati" target="_blank" rel="noreferrer"><i className="fab fa-linkedin-in"></i></a></li>
-          <li><a href="https://www.instagram.com/michaelagalbiati/" target="_blank" rel="noreferrer"><i className="fab fa-instagram"></i></a></li>
-        </ul>
-
-        <button
-          className={`navbar-toggle ${menuOpen ? "open" : ""}`}
-          onClick={toggleMenu}
-          aria-label="Toggle Menu"
-        >
-          <i className={`fas ${menuOpen ? "fa-times" : "fa-bars"}`}></i>
-        </button>
       </div>
-    </nav>
+      {open && <dialog id="mobile-nav-drawer" ref={drawer} className="mobile-nav-drawer" aria-label={t.navLabel}
+        onCancel={e=>{e.preventDefault();setOpen(false);}} onKeyDown={e=>{if(e.key==="Escape"){e.preventDefault();setOpen(false);}}}
+        onClick={e=>{if(e.target===drawer.current){const rect=drawer.current.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)setOpen(false);}}}>
+        <div className="mobile-nav-head">
+          <BrandMark className="brand-mark" />
+          <button ref={close} type="button" className="mobile-nav-close" aria-label={t.closeMenu} onClick={()=>setOpen(false)}><FiX aria-hidden="true" /></button>
+        </div>
+        <p className="mobile-nav-name">Michaela <strong>Galbiati</strong></p>
+        <p className="eyebrow">{t.navLabel}</p>
+        <nav className="mobile-nav-links" aria-label={t.navLabel}>
+          {anchors.map((id,i)=><a key={id} href={`#${id}`} onClick={()=>setOpen(false)}><span>{t.nav[i]}</span><FiArrowUpRight aria-hidden="true"/></a>)}
+        </nav>
+        <div className="mobile-nav-foot"><p>Portfolio • PT / ES</p></div>
+      </dialog>}
+    </header>
   );
 }
